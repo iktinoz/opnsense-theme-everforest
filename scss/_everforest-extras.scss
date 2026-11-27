@@ -1,0 +1,38 @@
+// Rules added after the core main.scss. Use this file for fixes that the
+// variables in _everforest.scss and the literal mapping cannot express.
+
+::selection {
+  background: ef(bg_visual);
+  color: ef(fg);
+}
+
+// Active menu entry: accent background with "on accent" text in both modes.
+// Core dark sets only the background (green text on green); core light uses
+// a gray background.
+.active-menu-title.active,
+.active-menu a.active,
+.active-menu a.active:hover,
+.active-menu a.active:focus {
+  background-color: $ef-accent-fill !important;
+  color: $ef-on-accent !important;
+}
+
+// Bar left of the open menu section. Core uses lighten(brand-primary, 30%),
+// which is a bright yellow-green in light mode.
+.active-menu a:before {
+  background: $ef-accent;
+}
+
+// Alert text. The core light mixin darkens the text by 20 % and core forces
+// white (light) or the text color (dark) on danger alerts. Set the checked
+// values from _everforest.scss directly (see scripts/contrast.py).
+.alert-success { color: $state-success-text; }
+.alert-info { color: $state-info-text; }
+.alert-warning { color: $state-warning-text; }
+.alert.alert-danger { color: if($ef-dark, ef(fg), $state-danger-text) !important; }
+.alert .alert-link,
+.alert a {
+  color: inherit;
+  font-weight: bold;
+  text-decoration: underline;
+}

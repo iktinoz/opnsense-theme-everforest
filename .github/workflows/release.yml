@@ -1,0 +1,62 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        run: |
+          v=$(awk '/^PLUGIN_VERSION=/ {print $2}' Makefile)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "v$v" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match PLUGIN_VERSION $v in Makefile."
+            exit 1
+          fi
+
+      - name: Build pkg in a FreeBSD VM
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: "14.3"
+          usesh: true
+          prepare: pkg install -y git
+          run: |
+            set -e
+            git clone -q --depth 1 https://github.com/opnsense/plugins.git /tmp/plugins
+            mkdir -p /tmp/plugins/misc/theme-everforest
+            cp -R Makefile pkg-descr src /tmp/plugins/misc/theme-everforest/
+            make -C /tmp/plugins/misc/theme-everforest package
+            mkdir -p dist
+            cp /tmp/plugins/misc/theme-everforest/work/pkg/*.pkg dist/
+
+      - name: Build tarball
+        run: |
+          name="opnsense-theme-everforest-${{ steps.version.outputs.version }}"
+          mkdir -p "stage/$name"
+          cp -R src LICENSE THIRD_PARTY_NOTICES.md README.md "stage/$name/"
+          cp scripts/install.sh "stage/$name/"
+          tar -C stage -czf "dist/$name.tar.gz" "$name"
+          (cd dist && sha256sum * > SHA256SUMS)
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: dist/
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

@@ -1,0 +1,107 @@
+// Everforest colors for the OPNsense core theme sources.
+//
+// The build script generates config/colors.scss for each variant. That file
+// defines $ef-mode (dark or light) and the map $ef (all palette colors from
+// scss/palette.json), then imports this file. The core main.scss imports
+// config/colors first, so the variables below are set before
+// bootstrap/_variables.scss loads. Variables there that end in !default keep
+// the values set here.
+
+@function ef($name) {
+  @if not map-has-key($ef, $name) {
+    @error "Unknown Everforest color: #{$name}";
+  }
+  @return map-get($ef, $name);
+}
+
+$ef-dark: $ef-mode == dark;
+
+// Accent color: green. In light mode, text on plain green is hard to read,
+// so filled elements (buttons, active items) use a darker green.
+$ef-accent: ef(green);
+$ef-accent-fill: if($ef-dark, ef(green), darken(ef(green), 8%));
+$ef-on-accent: if($ef-dark, ef(bg_dim), ef(bg0));
+$ef-link: if($ef-dark, ef(aqua), darken(ef(blue), 10%));
+
+// Keys used by the core theme sources (config/colors.scss in core).
+$colors: (
+  brand-primary: $ef-accent-fill,
+  content-background: ef(bg0),
+  body-background: ef(bg_dim),
+  navbar-default-color: ef(fg),
+  page-content-head-background: ef(bg_dim),
+  page-foot-background: ef(bg_dim),
+  table-bg-accent: ef(bg1),
+  login-modal-head-background: ef(bg_dim),
+  navbar-default-bg: ef(bg_dim),
+  list-group-link-color: ef(fg),
+  text-color: ef(fg),
+  border-default: ef(bg3),
+  dashboard-widget-error: ef(bg_red),
+  border-highlight: ef(grey0),
+  chip-background: ef(bg_blue),
+  chip-text: ef(fg),
+);
+
+// Bootstrap 3 variables (all have !default in the core copy).
+$body-bg: ef(bg_dim);
+$text-color: ef(fg);
+$link-color: $ef-link;
+$link-hover-color: if($ef-dark, lighten($ef-link, 10%), darken($ef-link, 10%));
+
+$brand-primary: $ef-accent-fill;
+$brand-success: if($ef-dark, ef(green), darken(ef(green), 8%));
+$brand-info: if($ef-dark, ef(blue), darken(ef(blue), 5%));
+$brand-warning: if($ef-dark, ef(yellow), darken(ef(yellow), 12%));
+$brand-danger: if($ef-dark, ef(red), darken(ef(red), 5%));
+
+$component-active-color: $ef-on-accent;
+$component-active-bg: $ef-accent-fill;
+
+$btn-primary-color: $ef-on-accent;
+$btn-success-color: $ef-on-accent;
+$btn-info-color: $ef-on-accent;
+$btn-warning-color: $ef-on-accent;
+$btn-danger-color: $ef-on-accent;
+
+$input-border-focus: $ef-accent;
+$table-bg-hover: if($ef-dark, ef(bg2), ef(bg1));
+
+// Alerts and panels: tinted background, accent-colored text. The core dark
+// theme uses the same color for text and background here.
+$state-success-text: if($ef-dark, lighten(ef(green), 8%), darken(ef(green), 12%));
+$state-success-bg: ef(bg_green);
+$state-success-border: ef(bg_green);
+$state-info-text: if($ef-dark, lighten(ef(blue), 10%), darken(ef(blue), 15%));
+$state-info-bg: ef(bg_blue);
+$state-info-border: ef(bg_blue);
+$state-warning-text: if($ef-dark, ef(yellow), darken(ef(yellow), 18%));
+$state-warning-bg: ef(bg_yellow);
+$state-warning-border: ef(bg_yellow);
+$state-danger-text: if($ef-dark, ef(red), darken(ef(red), 22%));
+$state-danger-bg: ef(bg_red);
+$state-danger-border: ef(bg_red);
+
+// Gray scale. Core light derives these from #000, which gives text that is
+// too light on the Everforest background. Core dark sets $gray and
+// $gray-lighter without !default, so only the light values take effect there.
+$gray-darker: ef(fg);
+$gray-dark: ef(fg);
+$gray: if($ef-dark, ef(grey2), ef(fg));
+$gray-light: if($ef-dark, ef(grey1), ef(grey2));
+$gray-lighter: ef(bg2);
+$nav-tabs-active-link-hover-color: ef(fg);
+
+$input-bg: if($ef-dark, ef(bg_dim), ef(bg0));
+$input-color: ef(fg);
+$input-color-placeholder: ef(grey1);
+
+$kbd-color: ef(fg);
+$kbd-bg: if($ef-dark, ef(bg3), ef(bg2));
+
+// Purple on bg_purple is below 4.5:1, so inline code uses a neutral background.
+$code-color: if($ef-dark, ef(purple), darken(ef(purple), 20%));
+$code-bg: ef(bg1);
+
+// Fonts are not shipped by this plugin. Use the core theme's copies.
+$icon-font-path: "/ui/themes/opnsense/build/fonts/bootstrap/";

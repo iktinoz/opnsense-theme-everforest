@@ -1,0 +1,18 @@
+Source:  https://github.com/opnsense/core
+Tag:     26.7.10
+Commit:  4092e306ab6cfa9748875053fbb41c4c7cd5af2d (2026-11-23)
+
+The files are unchanged copies. scripts/update-core.sh creates this folder.
+scripts/build.py changes colors only in a temporary copy at build time.
+
+Folder           Source path in opnsense/core
+dark/stylesheets src/opnsense/www/themes/opnsense-dark/assets/stylesheets
+dark/css         src/opnsense/www/themes/opnsense-dark/build/css/{jquery.bootgrid,nv.d3,tokenize2}.css
+dark/images      src/opnsense/www/themes/opnsense-dark/build/images
+light/stylesheets src/opnsense/www/themes/opnsense/assets/stylesheets (without bootstrap-select/*.less)
+light/css        src/opnsense/www/themes/opnsense/build/css/tokenize2.css
+                 src/opnsense/www/css/{bootstrap-select,dns-overview,jquery.bootgrid,nv.d3}.css
+light/images     src/opnsense/www/themes/opnsense/build/images
+auto/theme.js    src/opnsense/www/themes/opnsense-auto/build/js/theme.js
+LICENSE.opnsense-core     LICENSE
+LICENSE.bootstrap-select  src/opnsense/www/themes/opnsense/LICENSE

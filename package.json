@@ -1,0 +1,12 @@
+{
+  "name": "opnsense-theme-everforest",
+  "private": true,
+  "description": "Build tools for the Everforest OPNsense theme",
+  "license": "BSD-2-Clause",
+  "scripts": {
+    "build": "python3 scripts/build.py"
+  },
+  "devDependencies": {
+    "sass": "1.93.2"
+  }
+}

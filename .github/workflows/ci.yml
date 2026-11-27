@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build themes
+        run: python3 scripts/build.py
+      - name: Check that the committed CSS matches the sources
+        run: |
+          git add -N .
+          if ! git diff --exit-code --stat; then
+            echo "::error::Built files differ from the committed ones. Run scripts/build.py and commit the result."
+            exit 1
+          fi
+      - name: Check contrast
+        run: python3 scripts/contrast.py

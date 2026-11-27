@@ -1,0 +1,232 @@
+<!doctype html>
+<!--
+  Static preview of the Everforest themes, served by scripts/preview.py.
+  The markup copies the core layout (views/layouts/default.volt and
+  layout_partials/base_menu_system.volt) and common Bootstrap 3 elements.
+  Choose the theme with ?theme=everforest-dark|everforest-light|everforest-auto
+-->
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+  <title>Everforest preview</title>
+  <script>
+    (function () {
+      var theme = new URLSearchParams(location.search).get('theme') || 'everforest-dark';
+      // Files the Everforest themes ship. Other files fall back to /css/ like in OPNsense.
+      var shipped = ['main.css', 'bootstrap-select.css', 'bootstrap-dialog.css', 'opnsense-bootgrid.css',
+                     'tokenize2.css', 'jquery.bootgrid.css'];
+      // Same list and order as templateCSSIncludes() in core.
+      var files = ['main.css', 'bootstrap-select.css', 'bootstrap-dialog.css', 'tabulator.min.css',
+                   'opnsense-bootgrid.css', 'opnsense-bootgrid-layout.css', 'opnsense-favorites.css',
+                   'tokenize2.css', 'jquery.bootgrid.css'];
+      window.previewTheme = theme;
+      document.write('<link href="/ui/themes/' + theme + '/build/images/favicon.png" rel="shortcut icon">');
+      files.forEach(function (f) {
+        var href = shipped.indexOf(f) >= 0 ? '/ui/themes/' + theme + '/build/css/' + f : '/css/' + f;
+        document.write('<link href="' + href + '" rel="stylesheet">');
+      });
+      if (theme === 'everforest-auto') {
+        document.write('<script src="/ui/themes/everforest-auto/build/js/theme.js"><\/script>');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="page-head">
+    <nav class="navbar navbar-default">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <a class="navbar-brand" href="#">
+            <img class="brand-logo" id="logo" height="30" alt="logo">
+            <img class="brand-icon" id="icon" height="30" alt="icon">
+          </a>
+        </div>
+        <div class="collapse navbar-collapse">
+          <ul class="nav navbar-nav navbar-right">
+            <li><span class="navbar-text">root@firewall.example.lan</span></li>
+            <li>
+              <form class="navbar-form" role="search">
+                <div class="input-group">
+                  <div class="input-group-addon"><i class="fa fa-search"></i></div>
+                  <input type="text" style="width: 250px;" class="form-control" placeholder="Search">
+                </div>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-content col-sm-9 col-sm-push-3 col-lg-10 col-lg-push-2">
+    <aside id="navigation" class="page-side col-xs-12 col-sm-3 col-lg-2 hidden-xs">
+      <div class="row">
+        <nav class="page-side-nav">
+          <div id="mainmenu" class="panel" style="border:0px">
+            <div class="panel list-group" style="border:0px">
+              <a href="#" class="list-group-item"><span class="fa fa-tachometer __iconspacer"></span>Lobby</a>
+              <a href="#" class="list-group-item"><span class="fa fa-area-chart __iconspacer"></span>Reporting</a>
+              <a href="#" class="list-group-item"><span class="fa fa-cogs __iconspacer"></span>System</a>
+              <a href="#" class="list-group-item"><span class="fa fa-sitemap __iconspacer"></span>Interfaces</a>
+              <a href="#" class="list-group-item active-menu-title"><span class="glyphicon glyphicon-fire __iconspacer"></span>Firewall</a>
+              <div class="collapse active-menu in">
+                <a href="#" class="list-group-item">Aliases</a>
+                <a href="#" class="list-group-item active" aria-expanded="true">Rules</a>
+                <a href="#" class="list-group-item menu-level-3-item">LAN</a>
+                <a href="#" class="list-group-item">NAT</a>
+                <a href="#" class="list-group-item">Settings</a>
+              </div>
+              <a href="#" class="list-group-item"><span class="fa fa-lock __iconspacer"></span>VPN</a>
+              <a href="#" class="list-group-item"><span class="fa fa-server __iconspacer"></span>Services</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="row">
+      <header class="page-content-head">
+        <div class="container-fluid">
+          <ul class="list-inline">
+            <li><h1>Firewall: Rules: LAN</h1></li>
+          </ul>
+        </div>
+      </header>
+
+      <section class="page-content-main">
+        <div class="container-fluid">
+          <div class="row">
+            <section class="col-xs-12">
+              <div class="alert alert-info" role="alert">Info: the configuration has changed. <a href="#">Apply changes</a>.</div>
+              <div class="alert alert-success" role="alert">Success: settings saved.</div>
+              <div class="alert alert-warning" role="alert">Warning: this rule allows all traffic.</div>
+              <div class="alert alert-danger" role="alert">Error: the address is not valid.</div>
+
+              <ul class="nav nav-tabs" data-tabs="tabs">
+                <li class="active"><a href="#">Rules</a></li>
+                <li><a href="#">Advanced</a></li>
+                <li><a href="#">Log</a></li>
+              </ul>
+              <div class="tab-content content-box">
+                <table class="table table-condensed table-hover table-striped bootgrid-table">
+                  <thead>
+                    <tr><th><input type="checkbox"></th><th>Protocol</th><th>Source</th><th>Destination</th><th>Port</th><th>Description</th><th>Commands</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><input type="checkbox"></td><td>IPv4 TCP</td><td>LAN net</td><td>*</td><td>443</td><td>Allow HTTPS</td>
+                      <td><button class="btn btn-xs btn-default">Edit</button> <button class="btn btn-xs btn-default">Delete</button></td></tr>
+                    <tr><td><input type="checkbox"></td><td>IPv4 UDP</td><td>LAN net</td><td>This Firewall</td><td>53</td><td>DNS</td>
+                      <td><button class="btn btn-xs btn-default">Edit</button> <button class="btn btn-xs btn-default">Delete</button></td></tr>
+                    <tr class="text-muted"><td><input type="checkbox"></td><td>IPv4 *</td><td>*</td><td>*</td><td>*</td><td>Disabled rule (muted text)</td>
+                      <td><button class="btn btn-xs btn-default">Edit</button> <button class="btn btn-xs btn-default">Delete</button></td></tr>
+                    <tr><td><input type="checkbox"></td><td>IPv6 ICMP</td><td>*</td><td>*</td><td>*</td><td><a href="#">Link in table</a> <span class="label label-success">pass</span> <span class="label label-danger">block</span> <span class="badge">3</span></td>
+                      <td><button class="btn btn-xs btn-default">Edit</button> <button class="btn btn-xs btn-default">Delete</button></td></tr>
+                  </tbody>
+                </table>
+                <ul class="pagination">
+                  <li class="disabled"><a href="#">&laquo;</a></li>
+                  <li class="active"><a href="#">1</a></li>
+                  <li><a href="#">2</a></li>
+                  <li><a href="#">3</a></li>
+                  <li><a href="#">&raquo;</a></li>
+                </ul>
+              </div>
+
+              <div class="content-box" style="margin-top: 20px;">
+                <table class="table table-striped opnsense_standard_table_form">
+                  <thead><tr><th colspan="2">General settings</th></tr></thead>
+                  <tbody>
+                    <tr><td style="width:22%">Description</td><td><input type="text" class="form-control" value="Allow HTTPS"></td></tr>
+                    <tr><td>Placeholder</td><td><input type="text" class="form-control" placeholder="Placeholder text"></td></tr>
+                    <tr><td>Disabled</td><td><input type="text" class="form-control" value="Disabled input" disabled></td></tr>
+                    <tr class="has-error"><td>Invalid</td><td><input type="text" class="form-control" value="300.1.1.1"><span class="help-block">Enter a valid IP address.</span></td></tr>
+                    <tr><td>Interface</td><td><select class="form-control"><option>LAN</option><option>WAN</option></select></td></tr>
+                    <tr><td>Log</td><td><label><input type="checkbox" checked> Log packets that match this rule</label></td></tr>
+                    <tr><td>Notes</td><td><textarea class="form-control" rows="2">Free text</textarea></td></tr>
+                    <tr><td>Code</td><td>Run <code>pluginctl -s</code> or press <kbd>Ctrl</kbd> + <kbd>C</kbd>.</td></tr>
+                    <tr><td></td><td>
+                      <button class="btn btn-primary">Save</button>
+                      <button class="btn btn-default">Cancel</button>
+                      <button class="btn btn-success">Success</button>
+                      <button class="btn btn-info">Info</button>
+                      <button class="btn btn-warning">Warning</button>
+                      <button class="btn btn-danger">Danger</button>
+                      <button class="btn btn-link">Link</button>
+                    </td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="row" style="margin-top: 20px;">
+                <div class="col-md-4">
+                  <div class="panel panel-default">
+                    <div class="panel-heading">Panel heading</div>
+                    <div class="panel-body">
+                      <div class="progress"><div class="progress-bar" style="width: 60%">60%</div></div>
+                      <div class="progress"><div class="progress-bar progress-bar-warning" style="width: 85%">85%</div></div>
+                      <div class="well well-sm">Well with text</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="dropdown open" style="min-height: 170px;">
+                    <button class="btn btn-default dropdown-toggle">Dropdown <span class="caret"></span></button>
+                    <ul class="dropdown-menu">
+                      <li class="dropdown-header">Header</li>
+                      <li><a href="#">Action</a></li>
+                      <li class="active"><a href="#">Active item</a></li>
+                      <li class="divider"></li>
+                      <li class="disabled"><a href="#">Disabled item</a></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="tooltip top in" style="position: relative; display: inline-block; opacity: 1;">
+                    <div class="tooltip-arrow"></div>
+                    <div class="tooltip-inner">Tooltip text</div>
+                  </div>
+                  <div class="list-group" style="margin-top: 10px;">
+                    <a href="#" class="list-group-item active">Active list item</a>
+                    <a href="#" class="list-group-item">List item</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="modal" style="display: block; position: relative; z-index: 1; overflow: visible;">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <button type="button" class="close">&times;</button>
+                      <h4 class="modal-title">Edit rule</h4>
+                    </div>
+                    <div class="modal-body">
+                      <p>Modal body text. <a href="#">A link</a>.</p>
+                      <input type="text" class="form-control" value="Input in modal">
+                    </div>
+                    <div class="modal-footer">
+                      <button class="btn btn-default">Cancel</button>
+                      <button class="btn btn-primary">Save</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        <div class="container-fluid">
+          <a href="#">OPNsense</a> (c) 2014-2026 <a href="#">Deciso B.V.</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+  <script>
+    // The auto theme's theme.js rewrites these URLs after the page loads.
+    document.getElementById('logo').src = '/ui/themes/' + window.previewTheme + '/build/images/default-logo.svg';
+    document.getElementById('icon').src = '/ui/themes/' + window.previewTheme + '/build/images/icon-logo.svg';
+  </script>
+</body>
+</html>

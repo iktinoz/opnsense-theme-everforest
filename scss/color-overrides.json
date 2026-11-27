@@ -1,0 +1,22 @@
+{
+  "_comment": "Exceptions to the automatic mapping in scripts/build.py. Key: source color (6-digit lower-case hex), optionally '<hex>@<role>' with role bg, line, text, shadow or other. Value: Everforest palette key.",
+  "dark": {
+    "#333333@text": "fg",
+    "#444444@text": "grey1",
+    "#ffff99": "bg_yellow",
+    "#ffff00@bg": "bg_yellow",
+    "#ff0000": "red",
+    "#f08080": "bg_red",
+    "#353a50": "bg2",
+    "#2a2f45": "bg_visual",
+    "#1a1d27@bg": "bg3",
+    "#5b72a4@bg": "red",
+    "#a9b9d8": "grey2"
+  },
+  "light": {
+    "#ffff99": "bg_yellow",
+    "#ffff00@bg": "bg_yellow",
+    "#f08080": "orange",
+    "#a9b9d8": "grey1"
+  }
+}
