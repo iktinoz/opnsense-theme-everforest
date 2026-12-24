@@ -33,10 +33,10 @@ Every method ends the same way: open **System > Settings > General**, set
 ### Option 1: package from the release page (recommended)
 
 ```sh
-pkg add https://github.com/iktinoz/opnsense-theme-everforest/releases/download/v1.0/os-theme-everforest-1.0.pkg
+pkg add https://github.com/iktinoz/opnsense-theme-everforest/releases/download/v1.0/os-theme-everforest-devel-1.0.pkg
 ```
 
-- Remove: `pkg delete os-theme-everforest`
+- Remove: `pkg delete os-theme-everforest-devel`
 - Update: run `pkg add` with the URL of the new release.
 - The package is not in the official OPNsense repository. **System > Firmware**
   does not update it.
